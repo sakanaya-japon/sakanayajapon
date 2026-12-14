@@ -24,6 +24,7 @@
 | `faq.html` | よくあるご質問 |
 | `q&a.html` | **旧URLからの案内ページ**（`faq.html` へ自動転送。中身はない） |
 | `aboutus.html` | 店舗情報・営業時間・アクセス |
+| `ports.html` | **産地だより**（2026-12-14 新設）。訪ねた漁港の動画・写真を並べる。中身は Google スプレッドシート「Ports（産地だより・サイト掲載用）」（ID `1t4VMU4AcfH8HBmFvMTMzkcHiV0KULzGCVRSzruXQxfU`、共有ドライブ SAKANAYA JAPON 直下）の Ports タブから毎回読み込むので、**更新は表に1行足して Publish にチェックを入れるだけ**（このファイルは触らない）。動画は YouTube のリンクだけを受け付け、サムネイルを押すまで再生部品を読み込まない。写真だけの行は `assets/images/ports/` に置いたファイル名を Photo 列に書く。表は「リンクを知っている全員が閲覧可」でないと読めない（非公開だと「読み込みに失敗しました」と出る）。列の説明は表の How to use タブ |
 | `privacy.html` | **プライバシーポリシー（日英）**。2026-11-21 新設。Facebook ページの Privacy Policy link にこの URL を登録。各ページのフッターからリンク（トップはフッターが無いので未掲載）。注文の項目・共有先・AI の読み取りなど**仕組みを変えたら内容と最終更新日を直す** |
 | `assets/images/logo.jpg` | ロゴ（favicon / OGP 兼用） |
 | `assets/images/fish-photo.jpg` | トップ背景スライドショー用 |
