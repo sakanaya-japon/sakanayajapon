@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>店舗について｜SAKANAYA JAPON</title>
   <link rel="icon" href="assets/images/logo.jpg">
-  <meta name="description" content="SAKANAYA JAPON の想い・サービス内容・会社情報。カンボジア・プノンペンで、日本の鮮度管理による鮮魚と刺身をお届けしています。">
+  <meta name="description" content="SAKANAYA JAPON の想い・サービス内容・会社情報。カンボジア・プノンペンで、日本の技術とひと工夫で、魚を囲むワクワクをご家庭へお届けしています。">
 
   <!-- ヘッダー・フッター・言語切替は common.css / common.js が担当する。
        ページ固有の見た目だけを下の <style> に書くこと（common.css より後ろなので上書きできる）。 -->
@@ -24,6 +24,10 @@
     .about-wrap p,
     .about-wrap ul { margin-bottom: 1em; }
     .about-wrap ul { padding-left: 20px; }
+
+    /* 想いの冒頭の一文と「3つの約束」（2026-12-14 標語に合わせて追加） */
+    .about-wrap .lead { text-align: center; font-weight: bold; color: var(--blue); font-size: 1.1rem; line-height: 1.7; }
+    .about-wrap .promises li { margin-bottom: 0.8em; }
 
     /* セクション末尾のボタンエリア */
     .cta-container {
@@ -92,6 +96,7 @@
 <main class="about-wrap">
 <div id="content-ja" data-lang="ja">
 　 <h1>🐟 私たちの想い — 「海のある日常を、カンボジアの食卓に。」</h1>
+  <p class="lead">一人でも、みんなでも。<br>魚を囲んでワクワクする時間を、日本の技術とひと工夫でお届けします。</p>
   <p>日本では、魚は食卓の中心にある存在でした。お母さんが朝早く市場で選んだ魚、家族みんなで囲む夕食の刺身、週末の手巻き寿司パーティー。そんなふうに、「魚」はただの食材ではなく、家族や友人と過ごす温かい時間の象徴でした。</p>
   <p>でも、カンボジアに来てから、そんな「当たり前」が簡単ではなくなりました。</p>
   <p>現地のスーパーでは見慣れない川魚ばかり。刺身にできる魚もほとんどなく、「今日はお刺身にしようかな」と思っても、選択肢がない。新しい土地での生活にワクワクしながらも、心のどこかにぽっかりと空いた、「海の魚が恋しい」という気持ち。</p>
@@ -108,6 +113,12 @@
      お魚を通じて、日本の味がつながること。<br>
      お魚を通じて、「おいしい」が「うれしい」に変わる瞬間。</p>
   <p>そんなささやかな奇跡を、今日も皆さまのご家庭へお届けしたいと考えています。</p>
+  <h2>私たちの3つの約束</h2>
+  <ul class="promises">
+    <li><strong>理由のあるおいしさ</strong><br>海に囲まれた日本で磨かれ、今も進化し続けている鮮度管理・冷凍・保管の技術で、おいしさを守ります。</li>
+    <li><strong>旬と日本の食べ方</strong><br>季節の魚を、刺身や手巻き寿司など日本の食べ方と一緒にお届けします。</li>
+    <li><strong>家ですぐ楽しめる形</strong><br>小分け、部位別、セット。ちょっとした工夫を重ねて、手間なく食卓にのる形にします。</li>
+  </ul>
   <!-- 日本語版の主窓口は LINE（2026-11-07 確認）。Telegram は下の一行で案内 -->
   <div class="cta-container">
   <p style="margin-top:0;">旬の魚介やお得なセットをチェック！</p>
@@ -163,11 +174,18 @@
 
   <div id="content-en" data-lang="en">
     <h1>🐟 Our Vision — “A Taste of the Sea, For Every Cambodian Home”</h1>
+    <p class="lead">Alone or together.<br>We bring exciting time around fish, with Japanese know-how and a little extra care.</p>
     <p>In Japan, fish is a familiar presence at every meal. From early-morning market runs to family dinners with sashimi and weekend sushi parties, seafood is more than food—it’s a way to share warmth and connection.</p>
     <p>In Cambodia, where river fish are more common and sea fish are rare, that familiarity is harder to find. Many people feel a longing for the sea.</p>
     <p>We started this shop to fulfill that wish—to make sashimi possible at home, to bring Japanese flavors to your children, and to help you enjoy hand-roll sushi with friends.</p>
     <p>By working with local fishermen and importing fresh seafood from Japan, we bring quality that rivals Japan itself. We also prepare sashimi, sushi sets, and easy-prep dishes for busy families.</p>
     <p><strong>We want to bring “a life with seafood” back to Cambodia, and help your table shine with joy.</strong></p>
+    <h2>Our Three Promises</h2>
+    <ul class="promises">
+      <li><strong>Taste with a reason</strong><br>We protect flavor with freshness control, freezing and storage know-how that was refined in Japan and is still evolving.</li>
+      <li><strong>Seasons and Japanese ways of eating</strong><br>We deliver seasonal fish together with Japanese ways to enjoy it, such as sashimi and hand-roll sushi.</li>
+      <li><strong>Ready to enjoy at home</strong><br>Handy portions, cuts by part, and sets. Small ideas that bring fish to your table without the hassle.</li>
+    </ul>
     <!-- 英語版の主窓口は Telegram。2026-11-07 にチャンネル（social.telegramChannel）から注文画面（order.telegramOrderApp）へ変更 -->
     <div class="cta-container">
   <p style="margin-top:0;">Check out our seasonal seafood &amp; special sets!</p>
