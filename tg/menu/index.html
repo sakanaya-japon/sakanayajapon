@@ -154,7 +154,7 @@
   // GAS のウェブアプリ URL（デプロイ後に差し替える）
   var API_URL = window.TGB_API_URL || 'https://script.google.com/macros/s/AKfycbxQ5XQIdVgGYteb5fXKgEObboVsGomrDpepqSr7oYz96y-YZRw7jYwLZUpd5zEI1K0J/exec';
   var BOT_LINK = 'https://t.me/sakanaya_order_bot/menu';
-  var APP_VERSION = 13; // GAS の MINIAPP_VERSION がこれより大きいと、開いたときに1回だけ読み直す（Telegram の中の古い画面対策）
+  var APP_VERSION = 14; // GAS の MINIAPP_VERSION がこれより大きいと、開いたときに1回だけ読み直す（Telegram の中の古い画面対策）
   var TZ = 'Asia/Phnom_Penh';
 
   var tg = (window.Telegram && window.Telegram.WebApp) || null;
@@ -267,12 +267,12 @@
       }
     },
     ja: {
-      langName: '日本語', sub: '日本から直送', hours: '配達', today: '今日', loading: 'メニューを読み込んでいます…',
-      chefPicks: '今日のおすすめ', justArrived: '入荷したて', arrivedNote: '火曜の空輸便', popular: '今週の人気',
+      langName: '日本語', sub: '日本から直送', hours: '配達', today: '本日のおすすめ', loading: 'メニューを読み込んでいます…',
+      chefPicks: '本日のおすすめ', justArrived: '入荷したて', arrivedNote: '火曜の空輸便', popular: '今週の人気',
       add: '+ 追加', soldOut: '売切れ', last: '残りわずか', viewCart: 'カートを見る', items: '点', item: '点',
       cart: 'カート', empty: 'カートは空です。', keepShopping: '買い物を続ける', checkout: '注文手続きへ',
       subtotal: '商品', giftLine: 'プレゼント', giftFriend: 'ご紹介特典（初回）', giftCredit: 'ご紹介のお礼',
-      total: '合計', free: '無料', minOrder: '最低注文金額', chef: '店のおすすめ', arrived: '入荷したて', popularB: '人気', todayB: '今日のおすすめ',
+      total: '合計', free: '無料', minOrder: '最低注文金額', chef: '店のおすすめ', arrived: '入荷したて', popularB: '人気', todayB: '本日のおすすめ',
       seeMenu: 'メニューを全部見る', shownOnce: '1日1回表示', addToCart: 'カートに入れる', onlyLeft: function (n) { return '本日残り ' + n; },
       details: 'お届け先', name: 'お名前', phone: '電話番号', how: '配達 / 店頭受け取り', delivery: '配達', pickup: '店頭受け取り',
       address: 'お届け先の住所', addressPh: '番地・通り・地区・目印', map: 'Google マップのリンク（任意）',
@@ -382,6 +382,17 @@
   function usd(n) { var r = (S.data && S.data.config.khrPerUsd) || 4000; return '≈$' + ((Number(n) || 0) / r).toFixed(2); }
   function priceEl(n) { return h('span', { class: 'price' }, khr(n), ' ', h('span', { class: 'usd' }, usd(n))); }
   function item(code) { var a = S.data ? S.data.menu.items : []; for (var i = 0; i < a.length; i++) if (a[i].code === code) return a[i]; return null; }
+  /* タブ（分類）の表示名。分類そのものは TGB_CONFIG の CATEGORIES と TGB_MENU の Category（英語の表記）で決まる。
+     ここは見せ方だけを言語ごとに置き換える。表に無い分類・言語は、シートの表記をそのまま出す（空欄にしない）。
+     Original は「冷凍（Frozen）」と「その他（Other）」に分ける前の分類。移行中に残っていても読める名前で出す。 */
+  var CAT_LABELS = {
+    ja: { Sashimi: 'お刺身', Fry: '揚げ物', Frozen: '冷凍', Other: 'その他', Original: 'その他' }
+  };
+  function catLabel(c) {
+    c = String(c || '');
+    var d = CAT_LABELS[S.lang];
+    return (d && Object.prototype.hasOwnProperty.call(d, c)) ? d[c] : c;
+  }
   function nm(it) { return (it.name && (it.name[S.lang] || it.name.en)) || it.code; }
   function ds(it) { return (it.desc && (it.desc[S.lang] || it.desc.en)) || ''; }
   /* カートのキー：選べる内容がある品は「コード~内容」（例 AO115~5 kinds）、無い品はコードだけ */
@@ -557,7 +568,7 @@
   function tabs() {
     var cats = ['today'].concat(S.data.menu.categories.filter(function (c) { return S.data.menu.items.some(function (it) { return it.cat === c; }); }));
     return h('div', { class: 'tabs', role: 'tablist' }, cats.map(function (c) {
-      return h('button', { type: 'button', class: 'tab', role: 'tab', 'aria-selected': S.tab === c ? 'true' : 'false', onclick: function () { S.tab = c; render(); window.scrollTo(0, 0); } }, c === 'today' ? t('today') : c);
+      return h('button', { type: 'button', class: 'tab', role: 'tab', 'aria-selected': S.tab === c ? 'true' : 'false', onclick: function () { S.tab = c; render(); window.scrollTo(0, 0); } }, c === 'today' ? t('today') : catLabel(c));
     }));
   }
 
@@ -700,7 +711,7 @@
         h('div', { style: 'position:relative' }, ph, x),
         h('div', { class: 'body' },
           h('h1', null, nm(it)),
-          h('span', { class: 'note' }, [it.cat, it.unit, minOf(it) > 1 ? t('minQ')(minOf(it)) : ''].filter(Boolean).join(' · ')),
+          h('span', { class: 'note' }, [catLabel(it.cat), it.unit, minOf(it) > 1 ? t('minQ')(minOf(it)) : ''].filter(Boolean).join(' · ')),
           (p.comment || ds(it)) ? h('p', { style: 'margin:0' }, p.comment || ds(it)) : null,
           h('div', { class: 'prow' }, h('span', { style: 'font-size:22px' }, priceEl(it.price)),
             hasOpts(it) ? h('span', { class: 'note' }, it.options.map(optLabel).join(' / ')) :
