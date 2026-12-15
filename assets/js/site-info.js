@@ -10,10 +10,10 @@ const SITE_INFO = {
     ja: '毎日 10:00〜19:30（国民の休日を除く）',
     en: 'Daily 10:00am–7:30pm (Closed on public holidays)',
   },
-  // ── 注文の締切（2026-11-07 Telegram 注文 Bot の規則に統一） ──
+  // ── 注文の締切（2026-11-07 Telegram 注文 Bot の規則に統一。2026-12-15 1時間→1時間半に変更） ──
   orderDeadline: {
-    ja: 'ご希望の受け取り・配送時間の1時間前まで（手巻き寿司セットは3時間前まで）',
-    en: 'Up to 1 hour before your delivery or pick-up time (3 hours for the hand-roll sushi set)',
+    ja: 'ご希望の受け取り・配送時間の1時間半前まで（手巻き寿司セットは3時間前まで）',
+    en: 'Up to 1.5 hours before your delivery or pick-up time (3 hours for the hand-roll sushi set)',
   },
 
   // ── 店舗・会社情報 ──

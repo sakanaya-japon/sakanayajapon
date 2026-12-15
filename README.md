@@ -276,7 +276,7 @@ Phase 1 の時点では既存ページ（`menu.html` / `howto.html` / `q&a.html`
 | 日本語版の主窓口 | LINE のまま（Telegram は副）。英語版は Telegram が主（チャンネルから注文画面へ差し替え） |
 | `howto.html` | LINE 動画のみ → 上に2つの注文ボタン、下に LINE / Telegram それぞれの手順 |
 | 営業時間 | サイトの値（毎日 10:00〜19:30）を正とし、Bot 側を合わせた |
-| 注文締切・店舗・支払い | Bot に合わせた：締切＝受け取りの1時間前（手巻き寿司セットは3時間前）／店頭受け取りあり（地図 `pickup.mapUrl`）／KHQR＋現金 |
+| 注文締切・店舗・支払い | Bot に合わせた：締切＝受け取りの1時間半前（手巻き寿司セットは3時間前）／店頭受け取りあり（地図 `pickup.mapUrl`）／KHQR＋現金 |
 | クメール語 | 今回は対応しない（注文画面は3言語対応） |
 
 変更したファイル：`assets/js/site-info.js`（キー追加・`orderDeadline` 更新・`telegramHome` 削除）、
