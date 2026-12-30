@@ -31,6 +31,7 @@
   .head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 14px 16px 8px; position: sticky; top: 0; background: var(--bg); z-index: 5; }
   .brand { display: flex; flex-direction: column; min-width: 0; }
   .brand b { font-size: 15px; letter-spacing: .04em; }
+  .brand span.wd { white-space: normal; overflow: visible; }
   .brand span { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.35; }
   .hbtns { display: flex; gap: 6px; flex: none; }
   .ibtn { min-width: 44px; height: 44px; border-radius: 22px; border: 1px solid var(--line); background: var(--card); display: inline-flex; align-items: center; justify-content: center; position: relative; cursor: pointer; padding: 0 10px; font-size: 13px; font-weight: 600; }
@@ -154,7 +155,7 @@
   // GAS のウェブアプリ URL（デプロイ後に差し替える）
   var API_URL = window.TGB_API_URL || 'https://script.google.com/macros/s/AKfycbxQ5XQIdVgGYteb5fXKgEObboVsGomrDpepqSr7oYz96y-YZRw7jYwLZUpd5zEI1K0J/exec';
   var BOT_LINK = 'https://t.me/sakanaya_order_bot/menu';
-  var APP_VERSION = 13; // GAS の MINIAPP_VERSION がこれより大きいと、開いたときに1回だけ読み直す（Telegram の中の古い画面対策）
+  var APP_VERSION = 14; // GAS の MINIAPP_VERSION がこれより大きいと、開いたときに1回だけ読み直す（Telegram の中の古い画面対策）
   var TZ = 'Asia/Phnom_Penh';
 
   var tg = (window.Telegram && window.Telegram.WebApp) || null;
@@ -196,6 +197,7 @@
       ordersPaused: 'Ordering is paused right now. You can still look at the menu.',
       openInTg: 'Please open this menu in Telegram.', openTg: 'Open in Telegram', retry: 'Try again',
       tomorrow: 'Tomorrow', todayLbl: 'Today', notNew: 'The welcome gift is for first-time customers only, so it was not added to this order.',
+      dayFull: 'no times left', dayHours: function (r) { return 'On this day you can choose ' + r + '.'; },
       timeRecv: 'Time you want to receive it', leadHint: function (n) { return 'You can choose a time from ' + n + ' minutes after ordering.'; },
       allergyQ: 'Food allergies', allergyNo: 'None', allergyYes: 'Yes', allergyPh: 'Please tell us what (e.g. shrimp, crab, shellfish)',
       allergyErr: 'Please tell us if you have any food allergies.', allergyTextErr: 'Please write your allergies.',
@@ -242,6 +244,7 @@
       ordersPaused: 'ការបញ្ជាទិញត្រូវបានផ្អាក។ អ្នកនៅតែអាចមើលម៉ឺនុយបាន។',
       openInTg: 'សូមបើកម៉ឺនុយនេះក្នុង Telegram។', openTg: 'បើកក្នុង Telegram', retry: 'ព្យាយាមម្តងទៀត',
       tomorrow: 'ថ្ងៃស្អែក', todayLbl: 'ថ្ងៃនេះ', notNew: 'កាដូស្វាគមន៍សម្រាប់តែអតិថិជនថ្មីប៉ុណ្ណោះ ដូច្នេះមិនបានបន្ថែមក្នុងការបញ្ជាទិញនេះទេ។',
+      dayFull: 'គ្មានម៉ោងទំនេរ', dayHours: function (r) { return 'ម៉ោងសម្រាប់ថ្ងៃនោះ៖ ' + r + '។'; },
       timeRecv: 'ម៉ោងដែលចង់ទទួល', leadHint: function (n) { return 'អាចជ្រើសម៉ោងចាប់ពី ' + n + ' នាទីក្រោយពេលបញ្ជាទិញ។'; },
       allergyQ: 'អាឡែកហ្ស៊ីចំណីអាហារ', allergyNo: 'គ្មាន', allergyYes: 'មាន', allergyPh: 'សូមប្រាប់យើង (ឧ. បង្គា ក្តាម គ្រំ)',
       allergyErr: 'សូមប្រាប់យើងថាតើអ្នកមានអាឡែកហ្ស៊ីចំណីអាហារឬទេ។', allergyTextErr: 'សូមសរសេរអាឡែកហ្ស៊ីរបស់អ្នក។',
@@ -288,6 +291,7 @@
       ordersPaused: 'ただいま注文の受付を停止しています。メニューはご覧いただけます。',
       openInTg: 'このメニューは Telegram で開いてください。', openTg: 'Telegram で開く', retry: 'もう一度試す',
       tomorrow: '明日', todayLbl: '今日', notNew: 'ご紹介特典は初めてのお客様が対象のため、今回のご注文には付きません。',
+      dayFull: '選べる時間なし', dayHours: function (r) { return 'この日は ' + r + ' で選べます。'; },
       timeRecv: '受け取りたい時間', leadHint: function (n) { return 'ご注文から ' + n + ' 分後以降の時間を選べます。'; },
       allergyQ: 'アレルギー', allergyNo: 'なし', allergyYes: 'あり', allergyPh: '内容を入れてください（例：エビ・カニ・貝類）',
       allergyErr: 'アレルギーの有無を選んでください。', allergyTextErr: 'アレルギーの内容を書いてください。',
@@ -425,7 +429,9 @@
     return out;
   }
   /* いま選べる日と時間：サーバーの一覧から、開いてからの経過時間とカートの準備時間で絞る */
-  function availDates() {
+  function availDates() { return allDates().filter(function (x) { return x.slots.length; }); }
+  /* 選べる時間が残っていない営業日も入れた一覧（full＝選べない日として出す。サーバーが v14 用に渡す） */
+  function allDates() {
     var d = S.data, c = d.config;
     var lead = Math.max(c.leadMinutes || 0, cartLead());
     var hm = String(d.now || '').slice(11, 16).split(':');
@@ -433,8 +439,22 @@
     return d.dates.map(function (x) {
       var off = x.offset !== undefined ? x.offset : (x.isToday ? 0 : 1);
       var sl = x.slots.filter(function (s) { return s.start === undefined || off * 1440 + s.start - nowMin >= lead; });
-      return { key: x.key, isToday: x.isToday, offset: off, slots: sl };
-    }).filter(function (x) { return x.slots.length; });
+      return { key: x.key, isToday: x.isToday, offset: off, slots: sl, full: !sl.length, hours: x.hours || '' };
+    });
+  }
+  var WD_NAMES = {
+    en: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+    km: ['ច័ន្ទ', 'អង្គារ', 'ពុធ', 'ព្រហស្បតិ៍', 'សុក្រ', 'សៅរ៍', 'អាទិត្យ'],
+    ja: ['月', '火', '水', '木', '金', '土', '日']
+  };
+  /* 曜日ごとの時間（サーバーの WEEKDAY_TIMES）の案内：「Mon 13:00–19:00」。無ければ空 */
+  function weekdayHours() {
+    var w = (S.data && S.data.config && S.data.config.weekdayTimes) || [];
+    var names = WD_NAMES[S.lang] || WD_NAMES.en; // 端末にその言語のデータが無くても同じ表示になるよう、表で持つ
+    return w.map(function (x) {
+      var i = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'].indexOf(x.dow);
+      return i < 0 ? '' : names[i] + ' ' + x.first + '–' + x.last;
+    }).filter(Boolean).join(', ');
   }
   function openExternal(url) {
     if (!/^https:\/\//i.test(url)) return;
@@ -545,7 +565,8 @@
     return h('div', { class: 'head' },
       h('div', { class: 'brand' }, h('b', null, 'SAKANAYA JAPON'),
         h('span', null, t('sub')),
-        h('span', null, (c ? t('hours') + ' ' + (c.firstTime || c.openTime) + '–' + (c.lastTime || c.closeTime) + ' · ' : '') + 'v' + APP_VERSION)),
+        h('span', null, (c ? t('hours') + ' ' + (c.firstTime || c.openTime) + '–' + (c.lastTime || c.closeTime) + ' · ' : '') + 'v' + APP_VERSION),
+        c && weekdayHours() ? h('span', { class: 'wd' }, weekdayHours()) : null),
       h('div', { class: 'hbtns' },
         h('button', { type: 'button', class: 'ibtn', 'aria-label': 'Language', onclick: function () {
           S.lang = langs[(langs.indexOf(S.lang) + 1) % langs.length]; store('lang', S.lang); render();
@@ -825,9 +846,9 @@
     if (!dates.length) page.appendChild(h('div', { class: 'alert' }, t('noDates')));
     else {
       var dsel = h('select', { id: 'f-date', onchange: function (ev) { f.date = ev.target.value; f.slot = ''; render(); } },
-        dates.map(function (d) { return h('option', { value: d.key, selected: d.key === f.date }, dateLabel(d.key)); }));
-      page.appendChild(field('f-date', t('date'), dsel));
+        allDates().map(function (d) { return d.full ? h('option', { value: d.key, disabled: 'disabled' }, dateLabel(d.key) + ' — ' + t('dayFull')) : h('option', { value: d.key, selected: d.key === f.date }, dateLabel(d.key)); }));
       var day = dates.filter(function (d) { return d.key === f.date; })[0] || dates[0];
+      page.appendChild(field('f-date', t('date'), dsel, null, day.hours ? t('dayHours')(day.hours) : null));
       if (c.timeMode === 'time' || day.slots.length > 6) {
         var tg2 = h('div', { class: 'tgrid', id: 'f-slot', role: 'radiogroup', 'aria-label': t('timeRecv') }, day.slots.map(function (s) {
           return h('button', { type: 'button', role: 'radio', 'aria-checked': f.slot === s.id ? 'true' : 'false', 'aria-pressed': f.slot === s.id ? 'true' : 'false', 'data-slot': s.id,
